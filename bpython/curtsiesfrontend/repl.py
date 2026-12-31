@@ -994,7 +994,7 @@ class BaseRepl(Repl):
         taken from bpython.cli
 
         Does one of the following:
-        1) add space to move up to the next %4==0 column
+        1) add spaces to reach the next configured tab stop
         2) complete the current word with characters common to all completions
         3) select the first or last match
         4) select the next or previous match if already have a match
@@ -1009,7 +1009,8 @@ class BaseRepl(Repl):
             front_ws = len(self.current_line[: self.cursor_offset]) - len(
                 self.current_line[: self.cursor_offset].lstrip()
             )
-            to_add = 4 - (front_ws % self.config.tab_length)
+            tab_length = self.config.tab_length
+            to_add = tab_length - (front_ws % tab_length)
             for unused in range(to_add):
                 self.add_normal_character(" ")
             return

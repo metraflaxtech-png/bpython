@@ -372,6 +372,16 @@ class TestCurtsiesReplTab(TestCase):
         self.assertEqual(self.repl._current_line, "    ")
         self.assertEqual(self.repl._cursor_offset, 4)
 
+    def test_tab_moves_to_next_configured_stop(self):
+        for width, start, stop in ((2, 2, 4), (8, 5, 8)):
+            with self.subTest(width=width):
+                self.repl.config.tab_length = width
+                self.repl._current_line = " " * start + "pass"
+                self.repl._cursor_offset = start
+                self.repl.process_event("<TAB>")
+                self.assertEqual(self.repl.current_line, " " * stop + "pass")
+                self.assertEqual(self.repl.cursor_offset, stop)
+
     def test_tab_with_no_matches_selects_first(self):
         self.repl._current_line = " aa"
         self.repl._cursor_offset = 3
